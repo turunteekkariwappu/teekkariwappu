@@ -2,6 +2,183 @@
   margin-right: 0.5rem;
 }
 
+.board-container {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+.board-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.board-member {
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.board-member .card-body {
+  padding: 1.5rem;
+}
+
+.board-member-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.board-photo-placeholder {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fff4d1, #f8d77b);
+  color: #80621b;
+}
+
+.board-photo-head {
+  position: absolute;
+  top: 23%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(128, 98, 27, 0.28);
+}
+
+.board-photo-body {
+  position: absolute;
+  top: 49%;
+  width: 48%;
+  height: 42%;
+  border-radius: 50% 50% 0 0;
+  background: rgba(128, 98, 27, 0.28);
+}
+
+.board-photo-label {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.board-member-name {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.board-member-role {
+  margin-bottom: 0;
+  color: #6c757d;
+}
+
+.contact-container {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+.contact-card {
+  max-width: 600px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+}
+
+.contact-link {
+  color: #139da8;
+  font-weight: 600;
+}
+
+.contact-link:hover,
+.contact-link:focus {
+  color: #0d737b;
+}
+
+@media only screen and (max-width: 575px) {
+  .board-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.public-navbar {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+  min-height: 76px;
+  background-color: transparent;
+  box-shadow: none;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.public-navbar.public-navbar-scrolled {
+  background-color: #139da8;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.public-navbar-content {
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+}
+
+.public-navbar .public-navbar-links {
+  margin-left: 0 !important;
+}
+
+.public-navbar-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.public-navbar-home img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.public-navbar-links {
+  align-items: center;
+}
+
+.public-navbar .public-nav-link {
+  margin: 0 0.25rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.public-navbar .public-nav-link:hover,
+.public-navbar .public-nav-link:focus {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.public-navbar .public-nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
 .fade-enter {
   opacity: 0.01;
 }
@@ -189,7 +366,11 @@ a:hover,
 }
 
 .footer-container {
-  background-color: #f4943f;
+  background-color: #139da8;
+}
+
+.footer-container .col-md-6 > .d-flex.flex-column {
+  padding-top: 10px;
 }
 
 .guild-logo {
@@ -202,13 +383,17 @@ a:hover,
 }
 
 .social-media-link {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
   font-weight: 600;
 }
 
 .social-media {
   max-height: 40px;
   display: inline !important;
-  margin: 2px 5px;
+  flex: 0 0 auto;
+  margin: 5px 5px;
 }
 
 .eventlist-container {
