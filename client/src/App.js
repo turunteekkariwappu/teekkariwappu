@@ -15,6 +15,10 @@ import {
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 import MainView from './components/MainView';
+import PublicNavbar from './components/PublicNavbar';
+import BoardView from './components/BoardView';
+import ContactView from './components/ContactView';
+import Footer from './components/Footer';
 
 class App extends Component {
 
@@ -32,8 +36,25 @@ class App extends Component {
                 </Container>
               </div>
             </Route>
-            <Route path="/">
-              <MainView/>
+            <Route>
+              <div className='App'>
+                <PublicNavbar />
+                <Switch>
+                  <Route exact path="/">
+                    <MainView />
+                  </Route>
+                  <Route exact path="/hallitus">
+                    <BoardView />
+                  </Route>
+                  <Route exact path="/yhteystiedot">
+                    <ContactView />
+                  </Route>
+                  <Route path="/">
+                    <MainView />
+                  </Route>
+                </Switch>
+                <Footer />
+              </div>
             </Route>
           </Switch>
         </Router>
